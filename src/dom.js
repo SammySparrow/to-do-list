@@ -1,0 +1,76 @@
+function writeProjectList(storage) {
+  const nav = document.querySelector("nav");
+  while (nav.hasChildNodes()) {
+    nav.removeChild(nav.firstChild);
+  }
+
+  for (let i of storage.projects) {
+    const projectDelete = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+    const deleteIcon = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path"
+    );
+    projectDelete.setAttribute("viewBox", "0 0 24 24");
+    deleteIcon.setAttribute(
+      "d",
+      "M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"
+    );
+    const projectBox = document.createElement("div");
+    const projectTitle = document.createElement("p");
+    projectBox.setAttribute("data-id", i.id);
+    projectDelete.setAttribute("onClick", "deleteProject(e)");
+    projectTitle.textContent = i.title;
+
+    projectDelete.appendChild(deleteIcon);
+    projectBox.append(projectDelete, projectTitle);
+    nav.appendChild(projectBox);
+  }
+}
+
+function fillBody(project) {
+  console.log(document.querySelector("#new-item") === null);
+  const main = document.querySelector(".project-body");
+
+  const topRow = document.createElement("div");
+  const title = document.createElement("h1");
+
+  title.textContent = project.title;
+
+  const newItem = document.createElement("button");
+  newItem.setAttribute("data-id", project.id);
+  newItem.setAttribute("id", "new-item");
+  newItem.textContent = "New Item";
+
+  while (main.hasChildNodes()) {
+    main.removeChild(main.firstChild);
+  }
+
+  topRow.append(title, newItem);
+  main.appendChild(topRow);
+
+  for (let i of project.toDo) {
+    const wrapper = document.createElement("div");
+    const title = document.createElement("p");
+    const prio = document.createElement("p");
+    const due = document.createElement("p");
+    const expand = document.createElement("button");
+
+    title.textContent = i.title;
+    prio.textContent = i.prio;
+    if (i.prio === "Medium") {
+      prio.style.color = "#F5B700";
+    } else if (i.prio === "High") {
+      prio.style.color = "#ED1B24";
+    }
+    due.textContent = i.due;
+    expand.textContent = "...";
+
+    wrapper.append(title, prio, due, expand);
+    main.appendChild(wrapper);
+  }
+}
+
+export { writeProjectList, fillBody };

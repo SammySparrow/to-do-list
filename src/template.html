@@ -8,8 +8,41 @@
   <body>
     <header>
       <h1>Projects</h1>
+      <button id="new-project">Create new project</button>
       <nav></nav>
     </header>
-    <main></main>
+    <main>
+      <dialog id="new-to-do">
+        <form id="to-do-form">
+          <div class="title-wrap">
+            <label for="to-do">To do item:</label>
+            <input type="text" id="to-do" name="to-do" />
+          </div>
+
+          <div class="desc-wrap">
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" />
+          </div>
+
+          <div class="due-wrap">
+            <label for="date">Due Date:</label>
+            <input type="date" id="date" name="date" />
+          </div>
+
+          <div class="radio-wrap">
+            <p>Priority:</p>
+            <label for="prio">Low</label>
+            <input type="radio" name="prio" id="prio" value="Low" />
+            <label for="prio">Medium</label>
+            <input type="radio" name="prio" id="prio" value="Medium" />
+            <label for="prio">High</label>
+            <input type="radio" name="prio" id="prio" value="High" />
+          </div>
+          <button type="submit" id="submit-to-do">Submit</button>
+          <button type="reset">Reset</button>
+        </form>
+      </dialog>
+      <section class="project-body"></section>
+    </main>
   </body>
 </html>

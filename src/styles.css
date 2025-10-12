@@ -3,10 +3,13 @@
   margin: 0;
   box-sizing: border-box;
   --black: #191919;
-  --side: #202020;
+  --black2: #202020;
   --white: #ededf0;
+  --white2: #9a9aac;
+  --grey: #5e5e67;
   --accent: #5f00ba;
 }
+
 body {
   background-color: var(--black);
   color: var(--white);
@@ -14,12 +17,90 @@ body {
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   display: flex;
 }
+
 header {
-  background-color: var(--side);
+  background-color: var(--black2);
   height: 100vh;
   width: 20vw;
   padding: 24px 0px;
   display: flex;
   flex-direction: column;
-  text-align: center;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+}
+
+#new-project,
+h1 {
+  padding-left: 16px;
+}
+
+#new-project {
+  background: none;
+  border: none;
+  border-radius: 4px;
+  height: 44px;
+  text-align: start;
+  color: var(--white2);
+  font-weight: 700;
+}
+
+#new-project:hover,
+nav div:hover {
+  color: var(--white);
+  background-color: var(--grey);
+}
+
+nav {
+  border-top: 1px solid var(--grey);
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+nav div p {
+  color: var(--white2);
+  font-size: 24px;
+  font-weight: 700;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+svg {
+  fill: var(--white2);
+  width: 24px;
+  height: 24px;
+  transition: fill ease 0.3s;
+}
+
+svg:hover {
+  fill: var(--white);
+}
+
+nav div p:hover {
+  color: var(--white);
+}
+
+#new-project,
+nav div {
+  cursor: pointer;
+}
+
+main {
+  width: 100%;
+  padding: 64px;
+}
+
+main div {
+  display: flex;
+}
+
+main div:first-of-type {
+  justify-content: space-between;
 }
