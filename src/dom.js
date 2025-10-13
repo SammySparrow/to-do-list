@@ -21,7 +21,7 @@ function writeProjectList(storage) {
     const projectBox = document.createElement("div");
     const projectTitle = document.createElement("p");
     projectBox.setAttribute("data-id", i.id);
-    projectDelete.setAttribute("onClick", "deleteProject(e)");
+    projectDelete.setAttribute("id", "delete-project");
     projectTitle.setAttribute("id", "project-name");
     projectTitle.textContent = i.title;
 
@@ -32,7 +32,6 @@ function writeProjectList(storage) {
 }
 
 function fillBody(project) {
-  console.log(document.querySelector("#new-item") === null);
   const main = document.querySelector(".project-body");
 
   const topRow = document.createElement("div");
@@ -61,13 +60,17 @@ function fillBody(project) {
 
     title.textContent = i.title;
     prio.textContent = i.prio;
-    if (i.prio === "Medium") {
+    if (i.prio === "Low") {
+      prio.style.color = "#5BC3EB";
+    } else if (i.prio === "Medium") {
       prio.style.color = "#F5B700";
     } else if (i.prio === "High") {
       prio.style.color = "#ED1B24";
     }
     due.textContent = i.due;
     expand.textContent = "...";
+    expand.setAttribute("id", "edit-to-do");
+    expand.setAttribute("data-id", i.id);
 
     wrapper.append(title, prio, due, expand);
     main.appendChild(wrapper);

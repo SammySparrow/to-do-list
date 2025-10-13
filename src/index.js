@@ -8,7 +8,6 @@ globalStorage.newProject(defaultProject);
 let currentProject = defaultProject;
 writeProjectList(globalStorage);
 fillBody(defaultProject);
-console.log(currentProject);
 
 document.addEventListener("click", (event) => {
   switch (event.target.id) {
@@ -26,32 +25,48 @@ document.addEventListener("click", (event) => {
       writeProjectList(globalStorage);
       fillBody(newProject);
       currentProject = newProject;
-      console.log(currentProject);
       break;
 
     case "submit-to-do":
       event.preventDefault();
       const form = document.querySelector("#to-do-form");
       const formData = new FormData(form);
+
+      if (formData.get("to-do") === "" && formData.get("date") === "") {
+        document.querySelector("#to-do").setAttribute("class", "invalid");
+        document.querySelector("#date").setAttribute("class", "invalid");
+        alert("Please enter a to do title and a date");
+        break;
+      } else if (formData.get("to-do") === "") {
+        document.querySelector("#to-do").setAttribute("class", "invalid");
+        alert("Please enter a to do title");
+        break;
+      } else if (formData.get("date") === "") {
+        document.querySelector("#date").setAttribute("class", "invalid");
+        alert("Please enter a date");
+        break;
+      } else {
+        document.querySelector("#to-do").setAttribute("class", "");
+        document.querySelector("#date").setAttribute("class", "");
+      }
+
       const newToDo = new ToDo(
         formData.get("to-do"),
         formData.get("description"),
         formData.get("date"),
         formData.get("prio")
       );
-      console.log(newToDo);
       const currentID = document
         .querySelector("#new-item")
         .getAttribute("data-id");
       for (let proj of globalStorage.projects) {
         if (currentID === proj.id) {
           proj.newItem(newToDo);
-          console.log(proj.toDo);
-          console.log(globalStorage.projects);
           fillBody(proj);
         }
       }
       document.querySelector("#new-to-do").close();
+      document.querySelector("#to-do-form").reset();
       break;
 
     case "project-name":
@@ -61,23 +76,62 @@ document.addEventListener("click", (event) => {
           currentProject = index;
         }
       }
-      console.log(currentProject);
+      break;
+
+    case "edit-to-do":
+      document
+        .querySelector("#submit-edit")
+        .setAttribute("data-id", event.target.getAttribute("data-id"));
+
+      for (let index of currentProject.toDo) {
+        if (event.target.getAttribute("data-id") === index.id) {
+          document
+            .querySelector("#to-do-item-edit")
+            .setAttribute("value", index.title);
+          document
+            .querySelector("#edit-description")
+            .setAttribute("value", index.desc);
+          document.querySelector("#edit-date").setAttribute("value", index.due);
+
+          if (index.prio === "Low") {
+            document.querySelector("#low").setAttribute("checked", "");
+          } else if (index.prio === "Medium") {
+            document.querySelector("#med").setAttribute("checked", "");
+          } else if (index.prio === "High") {
+            document.querySelector("#high").setAttribute("checked", "");
+          }
+        }
+      }
+      document.querySelector("#change-to-do").showModal();
+      break;
+
+    case "submit-edit":
+      event.preventDefault();
+      const editForm = document.querySelector("#to-do-form-edit");
+      const editFormData = new FormData(editForm);
+
+      for (let index of currentProject.toDo) {
+        if (event.target.getAttribute("data-id") === index.id) {
+          index.editItem(
+            editFormData.get("to-do-item-edit"),
+            editFormData.get("edit-description"),
+            editFormData.get("edit-date"),
+            editFormData.get("edit-prio")
+          );
+        }
+      }
+      document.querySelector("#change-to-do").close();
+      fillBody(currentProject);
+      break;
   }
 });
 
-// TO DO: ADD EVENTS FOR NAV PROJECTS TO FILL BODY WITH SELECTED PROJECT (1)
+// Focus on getting a working version done, but event listener will have to be
+// refactored, especially for form data construction and validation.
+// Ideally one function per event listener call.
 //
-// Click project
-// Get event.target parent node
-// Get data-id attribute
-// Iterate over globalStorage.projects list
-// if data id === project id
-// fillBody(current item)
 //
-// Should work easy enough?
-// Also need to make it so fillBody is called on newly created projects.
-//
-// TO DO: ADD METHODS FOR REMAINING PROJECTS AND EDITING TO DO ITEMS (2)
+// TO DO: ADD METHODS FOR RENAMING PROJECTS AND EDITING TO DO ITEMS (2)
 //
 // Each button should have a data-id attribute, or the parent node will.
 // Also, need to add a pencil svg next to the title as a rename button but probably
@@ -90,6 +144,33 @@ document.addEventListener("click", (event) => {
 // renameProject(prompt).
 // fillBody(current project variable) <--- need to test this, find clean solution, or
 // just make sure it works.
+//
+// Also, should research how to import SVG's via JS without inputting the path.
+//
+// For to do items
+// It should be in the same position after editing, so...
+// Create a new form? Might be too much HTML repetition, but probably the easiest method.
+//
+// Bring up the old form and fill in values? If that was the method, then:
+// Would need to clear values after submitted.
+// Would need to somehow re-purpose the submit button to use the edit item method
+// instead of the default already set up in the event listener switch.
+// Would need to get each form input section and setAttribute of value to each property.
+//
+// Just set up a new dialog form for now.
+// Need to fetch data-id from somewhere.
+// Maybe click on edit button, get submit edit button, setAttribute?
+// Get new form data from edit form.
+// Get current project?
+// Maybe just use the currentProject variable, means we're not iterating over two arrays.
+// Iterate over current project .toDo
+// If button data-id = to do id
+// item.editItem(form data)
+// fillBody(current project)
+// Seriously need to stay on top of testing that current project variable is working as
+// intended. Prime suspect if anything breaks.
+//
+// Definitely needs to be cleaned up, 5 layers of nesting currently for prio in edit.
 //
 // TO DO: LINK DELETE BUTTONS TO REMOVE ITEM METHODS (3)
 //
@@ -143,6 +224,12 @@ document.addEventListener("click", (event) => {
 // it up might be the way, but the fact that it interacts with both modules might be
 // an argument for why it's fine as is.
 // Or just have the form handled in the DOM module and leave the called methods as is.
+//
+// Form for editing and creating to do items might benefit from dynamic creation.
+// Would only need to add some sort of check which changes the id of the submit button
+// and the default values for each input.
+//
+// Look at using toggleAttribute on nav items to highlight currently selected project.
 //
 // TO DO: STYLE THE UI (6)
 //

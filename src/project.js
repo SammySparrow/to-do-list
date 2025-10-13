@@ -35,6 +35,12 @@ class ToDo {
     this.prio = prio;
     this.id = crypto.randomUUID();
   }
+  editItem(title, desc, due, prio) {
+    this.title = title;
+    this.desc = desc;
+    this.due = due;
+    this.prio = prio;
+  }
 }
 
 export { Storage, Project, ToDo };
