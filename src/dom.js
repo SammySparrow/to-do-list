@@ -22,6 +22,7 @@ function writeProjectList(storage) {
     const projectTitle = document.createElement("p");
     projectBox.setAttribute("data-id", i.id);
     projectDelete.setAttribute("onClick", "deleteProject(e)");
+    projectTitle.setAttribute("id", "project-name");
     projectTitle.textContent = i.title;
 
     projectDelete.appendChild(deleteIcon);
