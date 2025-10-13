@@ -123,6 +123,14 @@ document.addEventListener("click", (event) => {
       document.querySelector("#change-to-do").close();
       fillBody(currentProject);
       break;
+
+    case "rename-project-icon":
+      const newProjectName = prompt("Enter a new project name");
+
+      currentProject.renameProject(newProjectName);
+      fillBody(currentProject);
+      writeProjectList(globalStorage);
+      break;
   }
 });
 
@@ -146,31 +154,6 @@ document.addEventListener("click", (event) => {
 // just make sure it works.
 //
 // Also, should research how to import SVG's via JS without inputting the path.
-//
-// For to do items
-// It should be in the same position after editing, so...
-// Create a new form? Might be too much HTML repetition, but probably the easiest method.
-//
-// Bring up the old form and fill in values? If that was the method, then:
-// Would need to clear values after submitted.
-// Would need to somehow re-purpose the submit button to use the edit item method
-// instead of the default already set up in the event listener switch.
-// Would need to get each form input section and setAttribute of value to each property.
-//
-// Just set up a new dialog form for now.
-// Need to fetch data-id from somewhere.
-// Maybe click on edit button, get submit edit button, setAttribute?
-// Get new form data from edit form.
-// Get current project?
-// Maybe just use the currentProject variable, means we're not iterating over two arrays.
-// Iterate over current project .toDo
-// If button data-id = to do id
-// item.editItem(form data)
-// fillBody(current project)
-// Seriously need to stay on top of testing that current project variable is working as
-// intended. Prime suspect if anything breaks.
-//
-// Definitely needs to be cleaned up, 5 layers of nesting currently for prio in edit.
 //
 // TO DO: LINK DELETE BUTTONS TO REMOVE ITEM METHODS (3)
 //
