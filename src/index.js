@@ -125,12 +125,34 @@ document.addEventListener("click", (event) => {
       break;
 
     case "rename-project-icon":
-      const newProjectName = prompt("Enter a new project name");
+      let newProjectName = prompt(
+        "Enter a new project name",
+        currentProject.title
+      );
+      while (newProjectName === "" || newProjectName === null) {
+        newProjectName = prompt("Please enter a valid name");
+      }
 
       currentProject.renameProject(newProjectName);
       fillBody(currentProject);
       writeProjectList(globalStorage);
       break;
+
+    case "delete-project":
+      console.log("clikk");
+      globalStorage.removeProject(
+        event.target.parentNode.getAttribute("data-id")
+      );
+      if (globalStorage.projects.length !== 0) {
+        fillBody(globalStorage.projects[0]);
+        currentProject = globalStorage.projects[0];
+      } else {
+        const newTemp = new Project("New Project");
+        globalStorage.newProject(newTemp);
+        fillBody(newTemp);
+        currentProject = newTemp;
+      }
+      writeProjectList(globalStorage);
   }
 });
 
@@ -139,27 +161,13 @@ document.addEventListener("click", (event) => {
 // Ideally one function per event listener call.
 //
 //
-// TO DO: ADD METHODS FOR RENAMING PROJECTS AND EDITING TO DO ITEMS (2)
-//
-// Each button should have a data-id attribute, or the parent node will.
-// Also, need to add a pencil svg next to the title as a rename button but probably
-// just a regular button or something lazy for now.
-// Need to add a method to ToDo class to accept edited details.
-//
-// For projects:
-// Rename button clicked.
-// Prompt for new name.
-// renameProject(prompt).
-// fillBody(current project variable) <--- need to test this, find clean solution, or
-// just make sure it works.
-//
-// Also, should research how to import SVG's via JS without inputting the path.
-//
 // TO DO: LINK DELETE BUTTONS TO REMOVE ITEM METHODS (3)
 //
 // When deleting to do items, remove from project to do list and use fillBody func again.
 // For projects, when it's deleted, maybe just access globalStorage list and get first
 // index item to fill body with, if there is one.
+//
+//
 //
 // TO DO: LINK "..." BUTTON TO SHOW MORE (4)
 //

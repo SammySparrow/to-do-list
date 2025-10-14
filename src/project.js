@@ -5,10 +5,21 @@ class Storage {
   newProject(project) {
     this.projects.push(project);
   }
-  removeProject(index) {
-    this.projects.splice(index, 1);
+  removeProject(id) {
+    let temp;
+    for (let index of this.projects) {
+      if (id === index.id) {
+        temp = index;
+      }
+    }
+    this.projects.splice(this.projects.indexOf(temp), 1);
   }
 }
+// source id outside of method
+// iterate over this.projects
+// if id === project.id
+// variable holds project reference
+// splice(projects.indexOf(project var), 1)
 
 class Project {
   constructor(title) {
