@@ -6,7 +6,7 @@ class Storage {
     this.projects.push(project);
   }
   retrieveProject(id) {
-    for (let index of this.toDo) {
+    for (let index of this.projects) {
       if (id === index.id) return index;
     }
   }

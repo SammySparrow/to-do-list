@@ -92,11 +92,14 @@ function fillBody(project) {
     expand.setAttribute("title", "Edit item");
     showMore.textContent = ">";
     showMore.setAttribute("title", "Expand item");
+    showMore.setAttribute("id", "expand-to-do");
     wrapper.setAttribute("data-id", i.id);
 
     wrapper.append(showMore, title, prio, due, expand);
     main.appendChild(wrapper);
   }
 }
+// work on dis later, probably with refactors
+class TextControl {}
 
 export { writeProjectList, fillBody };

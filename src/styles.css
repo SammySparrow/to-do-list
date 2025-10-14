@@ -31,7 +31,7 @@ header {
 }
 
 #new-project,
-h1 {
+header h1 {
   padding-left: 16px;
 }
 

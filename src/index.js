@@ -148,7 +148,6 @@ document.addEventListener("click", (event) => {
       break;
 
     case "delete-project":
-      console.log("clikk");
       globalStorage.removeProject(
         event.target.parentNode.getAttribute("data-id")
       );
@@ -162,6 +161,7 @@ document.addEventListener("click", (event) => {
         currentProject = newTemp;
       }
       writeProjectList(globalStorage);
+      break;
 
     case "delete-item":
       event.preventDefault();
@@ -170,42 +170,50 @@ document.addEventListener("click", (event) => {
       );
       fillBody(currentProject);
       document.querySelector("#change-to-do").close();
+      break;
+
+    case "expand-to-do":
+      const tar = event.target;
+      const proj = currentProject.retrieveItem(
+        tar.parentNode.getAttribute("data-id")
+      );
+
+      if (tar.textContent === ">") {
+        tar.textContent = "v";
+
+        const wrapper = document.createElement("div");
+        wrapper.setAttribute("class", "expanded-item");
+
+        const title = document.createElement("p");
+        title.textContent = `To Do: ${proj.title}`;
+
+        const desc = document.createElement("p");
+        proj.desc === ""
+          ? (desc.textContent = "No description")
+          : (desc.textContent = `Description: ${proj.desc}`);
+
+        const date = document.createElement("p");
+        date.textContent = `Due by: ${proj.due}`;
+
+        const prio = document.createElement("p");
+        prio.textContent = `Priority: ${proj.prio}`;
+
+        wrapper.append(title, desc, date, prio);
+        tar.parentNode.after(wrapper);
+      } else {
+        tar.textContent = ">";
+        const projBody = document.querySelector(".project-body");
+        const oldExpand = document.querySelector(".expanded-item");
+        projBody.removeChild(oldExpand);
+      }
   }
 });
 
-// Focus on getting a working version done, but event listener will have to be
-// refactored, especially for form data construction and validation.
-// Ideally one function per event listener call.
-// Keep anything that uses event.target to create items, or just create functions/methods
-// that can use event.target as an argument
-//
-// Maybe add a control class to handle the other methods from dom and project being used
-// together
-//
-// New class method?
-// Take ID as argument
-// For of class array
-// if array item .id === ID arg
-// return item
-// then for remove item, call retrieve method
-//
-//
-// TO DO: LINK "..." BUTTON TO SHOW MORE (4)
-//
-// Not going to use the ellipsis button, so:
-//
-// Just append a button that says "Show More" maybe
-// Maybe change the ellipsis button to something like "edit" for clarity
-// Or append a ">" to toggle view of specific item?
-// On click:
-// get to do item
-// fill out element
-// event.target.parentNode.after(element)
-//
-// Going to have to change data-id from edit button to the parent div
-//
-//
 // TO DO: REFACTORS (5)
+// New retrieve methods, so remember that when refactors start.
+// Think about DOM methods that could call on retrieve methods to reduce
+// repetitive text content lines.
+//
 // currentProject variable may be more useful than initially thought, holds ID of the
 // current project, and could probably be used in place of having to get a data-id
 // attribute every single time with DOM manipulation functions.
