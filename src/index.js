@@ -86,10 +86,13 @@ document.addEventListener("click", (event) => {
     case "edit-to-do":
       document
         .querySelector("#to-do-form-edit")
-        .setAttribute("data-id", event.target.getAttribute("data-id"));
+        .setAttribute(
+          "data-id",
+          event.target.parentNode.getAttribute("data-id")
+        );
 
       for (let index of currentProject.toDo) {
-        if (event.target.getAttribute("data-id") === index.id) {
+        if (event.target.parentNode.getAttribute("data-id") === index.id) {
           document
             .querySelector("#to-do-item-edit")
             .setAttribute("value", index.title);
@@ -107,6 +110,7 @@ document.addEventListener("click", (event) => {
           }
         }
       }
+      document.querySelector("#to-do-form-edit").reset();
       document.querySelector("#change-to-do").showModal();
       break;
 
@@ -175,38 +179,31 @@ document.addEventListener("click", (event) => {
 // Keep anything that uses event.target to create items, or just create functions/methods
 // that can use event.target as an argument
 //
+// Maybe add a control class to handle the other methods from dom and project being used
+// together
 //
-// TO DO: LINK DELETE BUTTONS TO REMOVE ITEM METHODS (3)
+// New class method?
+// Take ID as argument
+// For of class array
+// if array item .id === ID arg
+// return item
+// then for remove item, call retrieve method
 //
-// When deleting to do items, remove from project to do list and use fillBody func again.
-// For projects, when it's deleted, maybe just access globalStorage list and get first
-// index item to fill body with, if there is one.
-//
-// (re-assign data-id to form instead of submit button, change the setAttribute in new
-// item button)
-// Delete button hit
-// get id
-// loop, delete, maybe change the remove item method to handle the loop
 //
 // TO DO: LINK "..." BUTTON TO SHOW MORE (4)
 //
-// For "..." button, maybe just create dialog element in HTML
-// Click button
-// Create elements based on item clicked
-// Delete any previously created children
-// Append new elements
-// dialog.showModal()
+// Not going to use the ellipsis button, so:
 //
-// Need to figure out how to just bring up a form with everything already filled in.
-// Duplicate the create item form and fill in the defaults with current to do item?
+// Just append a button that says "Show More" maybe
+// Maybe change the ellipsis button to something like "edit" for clarity
+// Or append a ">" to toggle view of specific item?
+// On click:
+// get to do item
+// fill out element
+// event.target.parentNode.after(element)
 //
-// Could actually include the description as an on hover block of text.
-// Would be more accessible than having to click to view every time.
-// Or maybe add a button to hover specifically? Click to expand?
-// Clicking every time you want to see something and having to close it is painful.
-// But having to hover the same spot to read a description can also be just as annoying
-// in some scenarios.
-// Work on this after everything else, but before the styling, or part of?
+// Going to have to change data-id from edit button to the parent div
+//
 //
 // TO DO: REFACTORS (5)
 // currentProject variable may be more useful than initially thought, holds ID of the

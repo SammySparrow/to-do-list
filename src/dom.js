@@ -75,6 +75,7 @@ function fillBody(project) {
     const prio = document.createElement("p");
     const due = document.createElement("p");
     const expand = document.createElement("button");
+    const showMore = document.createElement("button");
 
     title.textContent = i.title;
     prio.textContent = i.prio;
@@ -88,9 +89,12 @@ function fillBody(project) {
     due.textContent = i.due;
     expand.textContent = "...";
     expand.setAttribute("id", "edit-to-do");
-    expand.setAttribute("data-id", i.id);
+    expand.setAttribute("title", "Edit item");
+    showMore.textContent = ">";
+    showMore.setAttribute("title", "Expand item");
+    wrapper.setAttribute("data-id", i.id);
 
-    wrapper.append(title, prio, due, expand);
+    wrapper.append(showMore, title, prio, due, expand);
     main.appendChild(wrapper);
   }
 }
