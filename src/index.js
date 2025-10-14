@@ -15,6 +15,11 @@ document.addEventListener("click", (event) => {
       document.querySelector("#new-to-do").showModal();
       break;
 
+    case "cancel-item":
+      document.querySelector("#new-to-do").close();
+      document.querySelector("#to-do-form").reset();
+      break;
+
     case "new-project":
       let newProjectTitle = prompt("Please enter a project name");
       if (newProjectTitle === null || newProjectTitle === "") {
@@ -80,7 +85,7 @@ document.addEventListener("click", (event) => {
 
     case "edit-to-do":
       document
-        .querySelector("#submit-edit")
+        .querySelector("#to-do-form-edit")
         .setAttribute("data-id", event.target.getAttribute("data-id"));
 
       for (let index of currentProject.toDo) {
@@ -111,7 +116,7 @@ document.addEventListener("click", (event) => {
       const editFormData = new FormData(editForm);
 
       for (let index of currentProject.toDo) {
-        if (event.target.getAttribute("data-id") === index.id) {
+        if (event.target.parentNode.getAttribute("data-id") === index.id) {
           index.editItem(
             editFormData.get("to-do-item-edit"),
             editFormData.get("edit-description"),
@@ -153,12 +158,22 @@ document.addEventListener("click", (event) => {
         currentProject = newTemp;
       }
       writeProjectList(globalStorage);
+
+    case "delete-item":
+      event.preventDefault();
+      currentProject.removeItem(
+        event.target.parentNode.getAttribute("data-id")
+      );
+      fillBody(currentProject);
+      document.querySelector("#change-to-do").close();
   }
 });
 
 // Focus on getting a working version done, but event listener will have to be
 // refactored, especially for form data construction and validation.
 // Ideally one function per event listener call.
+// Keep anything that uses event.target to create items, or just create functions/methods
+// that can use event.target as an argument
 //
 //
 // TO DO: LINK DELETE BUTTONS TO REMOVE ITEM METHODS (3)
@@ -167,7 +182,11 @@ document.addEventListener("click", (event) => {
 // For projects, when it's deleted, maybe just access globalStorage list and get first
 // index item to fill body with, if there is one.
 //
-//
+// (re-assign data-id to form instead of submit button, change the setAttribute in new
+// item button)
+// Delete button hit
+// get id
+// loop, delete, maybe change the remove item method to handle the loop
 //
 // TO DO: LINK "..." BUTTON TO SHOW MORE (4)
 //

@@ -15,11 +15,6 @@ class Storage {
     this.projects.splice(this.projects.indexOf(temp), 1);
   }
 }
-// source id outside of method
-// iterate over this.projects
-// if id === project.id
-// variable holds project reference
-// splice(projects.indexOf(project var), 1)
 
 class Project {
   constructor(title) {
@@ -30,8 +25,14 @@ class Project {
   newItem(item) {
     this.toDo.push(item);
   }
-  removeItem(index) {
-    this.toDo.splice(index, 1);
+  removeItem(id) {
+    let temp;
+    for (let index of this.toDo) {
+      if (id === index.id) {
+        temp = index;
+      }
+    }
+    this.toDo.splice(this.toDo.indexOf(temp), 1);
   }
   renameProject(newName) {
     this.title = newName;
