@@ -1,9 +1,14 @@
 class Storage {
   constructor() {
     this.projects = [];
+    this.current;
   }
   newProject(project) {
     this.projects.push(project);
+    this.current = project;
+  }
+  currentProject(project) {
+    this.current = project;
   }
   retrieveProject(id) {
     for (let index of this.projects) {

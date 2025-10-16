@@ -4,8 +4,10 @@ import { writeProjectList, fillBody, formValidator } from "./dom";
 
 const globalStorage = new Storage();
 const defaultProject = new Project("New Project");
-globalStorage.newProject(defaultProject);
+globalStorage.currentProject(defaultProject);
 let currentProject = defaultProject;
+
+globalStorage.newProject(defaultProject);
 writeProjectList(globalStorage);
 fillBody(defaultProject);
 
@@ -63,18 +65,18 @@ document.addEventListener("click", (event) => {
       break;
 
     case "project-name":
-      for (let index of globalStorage.projects) {
-        if (index.id === tar.parentNode.getAttribute("data-id")) {
-          fillBody(index);
-          currentProject = index;
-        }
-      }
+      const p = globalStorage.retrieveProject(
+        tar.parentNode.getAttribute("data-id")
+      );
+      fillBody(p);
+      currentProject = p;
       break;
 
     case "edit-to-do":
-      document
-        .querySelector("#to-do-form-edit")
-        .setAttribute("data-id", tar.parentNode.getAttribute("data-id"));
+      editFormDom.setAttribute(
+        "data-id",
+        tar.parentNode.getAttribute("data-id")
+      );
 
       for (let index of currentProject.toDo) {
         if (tar.parentNode.getAttribute("data-id") === index.id) {
@@ -178,24 +180,9 @@ document.addEventListener("click", (event) => {
         tar.parentNode.after(wrapper);
       } else {
         tar.textContent = ">";
-        const projBody = document.querySelector(".project-body");
-        const oldExpand = document.querySelector(".expanded-item");
-        projBody.removeChild(oldExpand);
+        document
+          .querySelector(".project-body")
+          .removeChild(tar.parentNode.nextSibling);
       }
   }
 });
-
-// Refactors
-//
-// Identify what is logic related or DOM related in the event switch.
-//
-// Use classes to handle styles instead of if statements.
-// Change repetitive ID assignations to data attributes or classes.
-// Maybe create a function for creating elements?
-// Create form conversion method/function?
-// Handle the dropdown code inside the DOM module.
-// Break it up into goals.
-//
-//
-// 1) Create function to create element
-//
