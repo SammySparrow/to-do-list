@@ -99,7 +99,26 @@ function fillBody(project) {
     main.appendChild(wrapper);
   }
 }
-// work on dis later, probably with refactors
-class TextControl {}
 
-export { writeProjectList, fillBody };
+function formValidator(form, title, date, titleDom, dateDom) {
+  if (form.get(title) === "" && form.get(date) === "") {
+    titleDom.setAttribute("class", "invalid");
+    dateDom.setAttribute("class", "invalid");
+    alert("Please enter a to do title and a date");
+  } else if (form.get(title) === "") {
+    titleDom.setAttribute("class", "invalid");
+    alert("Please enter a to do title");
+  } else if (form.get(date) === "") {
+    dateDom.setAttribute("class", "invalid");
+    alert("Please enter a date");
+  } else {
+    titleDom.setAttribute("class", "");
+    dateDom.setAttribute("class", "");
+  }
+}
+
+export { writeProjectList, fillBody, formValidator };
+
+// Create element class
+// Take arguments:
+//

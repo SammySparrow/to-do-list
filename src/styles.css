@@ -8,6 +8,7 @@
   --white2: #9a9aac;
   --grey: #5e5e67;
   --accent: #5f00ba;
+  --acc-hov: #804cb0;
 }
 
 body {
@@ -108,4 +109,41 @@ main div:first-of-type {
 
 .invalid {
   border: 1px solid red;
+}
+
+section div:first-child div {
+  align-items: center;
+  gap: 4px;
+}
+
+#expand-to-do,
+#edit-to-do {
+  background: none;
+  border: none;
+  color: var(--white2);
+  font-weight: 800;
+  transition: color ease 0.3s;
+}
+
+#expand-to-do:hover,
+#edit-to-do:hover {
+  color: var(--white);
+}
+
+.expanded-item {
+  margin-left: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+#new-item {
+  background-color: var(--accent);
+  color: var(--white);
+  border-radius: 16px;
+  border: none;
+  transition: background-color ease 0.3s;
+}
+
+#new-item:hover {
+  background-color: var(--acc-hov);
 }
