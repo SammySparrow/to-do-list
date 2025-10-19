@@ -10,6 +10,8 @@ let currentProject = defaultProject;
 globalStorage.newProject(defaultProject);
 writeProjectList(globalStorage);
 fillBody(defaultProject);
+const testString = "123456789012345678901234567890";
+console.log(testString.length >= 31);
 
 document.addEventListener("click", (event) => {
   let tar = event.target;
@@ -31,6 +33,11 @@ document.addEventListener("click", (event) => {
       let newProjectTitle = prompt("Please enter a project name");
       if (newProjectTitle === null || newProjectTitle === "") {
         newProjectTitle = "New Project";
+      }
+      while (newProjectTitle.length >= 30) {
+        newProjectTitle = prompt(
+          "Please enter a project name (Max characters 30)"
+        );
       }
       const newProject = new Project(newProjectTitle);
       globalStorage.newProject(newProject);
@@ -105,7 +112,7 @@ document.addEventListener("click", (event) => {
       event.preventDefault();
       const editForm = new FormData(editFormDom);
       currentProject
-        .retrieveItem(tar.parentNode.getAttribute("data-id"))
+        .retrieveItem(tar.parentNode.parentNode.getAttribute("data-id"))
         .editItem(
           editForm.get("to-do-item-edit"),
           editForm.get("edit-description"),
@@ -117,12 +124,19 @@ document.addEventListener("click", (event) => {
       break;
 
     case "rename-project-icon":
+      console.log("click");
       let newProjectName = prompt(
         "Enter a new project name",
         currentProject.title
       );
-      while (newProjectName === "" || newProjectName === null) {
-        newProjectName = prompt("Please enter a valid name");
+      while (
+        newProjectName === "" ||
+        newProjectName === null ||
+        newProjectName.length >= 30
+      ) {
+        newProjectName = prompt(
+          "Please enter a valid name (Max characters 30)"
+        );
       }
 
       currentProject.renameProject(newProjectName);
@@ -146,7 +160,9 @@ document.addEventListener("click", (event) => {
 
     case "delete-item":
       event.preventDefault();
-      currentProject.removeItem(tar.parentNode.getAttribute("data-id"));
+      currentProject.removeItem(
+        tar.parentNode.parentNode.getAttribute("data-id")
+      );
       fillBody(currentProject);
       document.querySelector("#change-to-do").close();
       break;

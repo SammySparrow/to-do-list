@@ -81,24 +81,15 @@ nav div p {
 }
 
 svg {
-  fill: var(--white2);
+  fill: var(--white);
+  pointer-events: none;
+  margin-top: 2px;
   width: 24px;
   height: 24px;
-  transition: fill ease 0.3s;
-}
-
-svg:hover {
-  fill: var(--white);
 }
 
 nav div p:hover {
   color: var(--white);
-}
-
-#new-project,
-#rename-project,
-nav div {
-  cursor: pointer;
 }
 
 main {
@@ -243,4 +234,10 @@ form div {
 
 .buttons button:hover {
   background-color: var(--acc-hov);
+}
+
+#rename-project-icon,
+#delete-project {
+  border: none;
+  background: none;
 }
