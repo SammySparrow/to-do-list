@@ -162,21 +162,12 @@ document.addEventListener("click", (event) => {
         const wrapper = document.createElement("div");
         wrapper.setAttribute("class", "expanded-item");
 
-        const title = document.createElement("p");
-        title.textContent = `To Do: ${proj.title}`;
-
         const desc = document.createElement("p");
         proj.desc === ""
           ? (desc.textContent = "No description")
-          : (desc.textContent = `Description: ${proj.desc}`);
+          : (desc.textContent = proj.desc);
 
-        const date = document.createElement("p");
-        date.textContent = `Due by: ${proj.due}`;
-
-        const prio = document.createElement("p");
-        prio.textContent = `Priority: ${proj.prio}`;
-
-        wrapper.append(title, desc, date, prio);
+        wrapper.appendChild(desc);
         tar.parentNode.after(wrapper);
       } else {
         tar.textContent = ">";

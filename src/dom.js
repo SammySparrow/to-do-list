@@ -60,6 +60,16 @@ function fillBody(project) {
   projectRename.setAttribute("data-id", project.id);
   projectRename.setAttribute("id", "rename-project-icon");
 
+  const columnInfo = document.createElement("div");
+  const nameCol = document.createElement("p");
+  const prioCol = document.createElement("p");
+  const dueCol = document.createElement("p");
+
+  nameCol.textContent = "To Do:";
+  prioCol.textContent = "Priority:";
+  dueCol.textContent = "Due by:";
+  columnInfo.append(nameCol, prioCol, dueCol);
+
   while (main.hasChildNodes()) {
     main.removeChild(main.firstChild);
   }
@@ -67,7 +77,7 @@ function fillBody(project) {
   projectRename.appendChild(renameIcon);
   titleWrapper.append(title, projectRename);
   topRow.append(titleWrapper, newItem);
-  main.appendChild(topRow);
+  main.append(topRow, columnInfo);
 
   for (let i of project.toDo) {
     const wrapper = document.createElement("div");
@@ -94,6 +104,7 @@ function fillBody(project) {
     showMore.setAttribute("title", "Expand item");
     showMore.setAttribute("id", "expand-to-do");
     wrapper.setAttribute("data-id", i.id);
+    wrapper.setAttribute("class", "item");
 
     wrapper.append(showMore, title, prio, due, expand);
     main.appendChild(wrapper);
