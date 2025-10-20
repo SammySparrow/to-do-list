@@ -3,15 +3,92 @@ import { Storage, Project, ToDo } from "./project";
 import { writeProjectList, fillBody, formValidator } from "./dom";
 
 const globalStorage = new Storage();
-const defaultProject = new Project("New Project");
-globalStorage.currentProject(defaultProject);
-let currentProject = defaultProject;
 
-globalStorage.newProject(defaultProject);
-writeProjectList(globalStorage);
-fillBody(defaultProject);
-const testString = "123456789012345678901234567890";
-console.log(testString.length >= 31);
+// Save globalStorage to localStorage on each update
+// Printing methods are fillBody, which takes current project,
+// and writeProjectList, which uses globalStorage.
+//
+// Update App function
+// Takes project arg and storage arg?
+// If it just goes off globalStorage, Storage.current may not be the desired target.
+//
+// Cases the current project might not be the desired target:
+//
+// 1) New project is made (is fine if new project is made and updated prior to update function fires)
+//
+// 2) current project is being switched
+//
+// So both functions will have to change Storage.current before they call update app function
+//
+// Update app function will:
+// Access globalStorage
+// writeProjectList(globalStorage.projects)
+// fillBody(globalStorage.current)
+// Save globalStorage to localStorage as string
+//
+// Initialisation function
+//
+// Initialises default project and fills body if key isn't found in localStorage
+// If the key is found,
+// Parses the JSON from localStorage, stores in a variable
+// Iterate over the projects list
+// Create new Project object
+// Push to globalStorage with .newProject
+// Now is set as the current project
+// inside the same array index
+// parse the to do array
+// each to do item should hold title, description, due date and priority
+// construct new ToDo with the corresponding arguments
+// access the current project which is the current iteration of projects
+// globalStorage.current.newItem(newToDo)
+//
+// IF key for localStorage does NOT exist:
+//// Default initialisation is called
+//// Construct default project and push to globalStorage
+//// Populate body with current project
+//
+// ELSE:
+//// Initialise variable to hold the parsed information from localStorage
+//// iterate over project list
+//// for i of this.projects:
+////// new Project(i.title)
+////// globalStorage.newProject(i)
+////// for t of i.toDo:
+//////// new ToDo(t.title, t.desc, t.due, t.prio)
+//////// i.newItem(newToDo)
+//
+// Maybe separate logic for iterating and creating new objects from string
+// New method held by Storage class for taking parsed JSON?
+//
+// Update app for printing the body, initialise app for starting up the code
+// Handle logic for switching current project inside:
+// "new-project"
+// "project-name"
+// "delete-project"
+// Separate the logic for initialisation to reduce code within if statements
+//
+// 1) Create updateApp function
+// 2) Create function for default initialisation
+// 3) Rework event listeners relying on old currentProject variable
+// 4) Test that localStorage object is being updated whenever updateApp is called
+// 5) Create function for parsing old data and creating new objects from localStorage
+// 6) Wrap them in IIFE if else statement, check save data exists
+
+function defaultInit() {
+  const defaultProject = new Project("New Project");
+  globalStorage.newProject(defaultProject);
+  updateApp();
+}
+
+function updateApp() {
+  writeProjectList(globalStorage);
+  fillBody(globalStorage.current);
+  localStorage.setItem("save", JSON.stringify(globalStorage));
+}
+
+defaultInit();
+
+console.log("Current Project:", globalStorage.current);
 
 document.addEventListener("click", (event) => {
   let tar = event.target;
@@ -29,6 +106,7 @@ document.addEventListener("click", (event) => {
       toDoFormDom.reset();
       break;
 
+    // TO DO
     case "new-project":
       let newProjectTitle = prompt("Please enter a project name");
       if (newProjectTitle === null || newProjectTitle === "") {
@@ -46,6 +124,7 @@ document.addEventListener("click", (event) => {
       currentProject = newProject;
       break;
 
+    // TO DO
     case "submit-to-do":
       event.preventDefault();
       const formData = new FormData(toDoFormDom);
@@ -71,6 +150,7 @@ document.addEventListener("click", (event) => {
       toDoFormDom.reset();
       break;
 
+    // TO DO
     case "project-name":
       const p = globalStorage.retrieveProject(
         tar.parentNode.getAttribute("data-id")
@@ -79,6 +159,7 @@ document.addEventListener("click", (event) => {
       currentProject = p;
       break;
 
+    // TO DO
     case "edit-to-do":
       editFormDom.setAttribute(
         "data-id",
@@ -108,6 +189,7 @@ document.addEventListener("click", (event) => {
       document.querySelector("#change-to-do").showModal();
       break;
 
+    // TO DO
     case "submit-edit":
       event.preventDefault();
       const editForm = new FormData(editFormDom);
@@ -123,6 +205,7 @@ document.addEventListener("click", (event) => {
       fillBody(currentProject);
       break;
 
+    // TO DO
     case "rename-project-icon":
       console.log("click");
       let newProjectName = prompt(
@@ -144,6 +227,7 @@ document.addEventListener("click", (event) => {
       writeProjectList(globalStorage);
       break;
 
+    // TO DO
     case "delete-project":
       globalStorage.removeProject(tar.parentNode.getAttribute("data-id"));
       if (globalStorage.projects.length !== 0) {
@@ -158,6 +242,7 @@ document.addEventListener("click", (event) => {
       writeProjectList(globalStorage);
       break;
 
+    // TO DO
     case "delete-item":
       event.preventDefault();
       currentProject.removeItem(
@@ -167,6 +252,7 @@ document.addEventListener("click", (event) => {
       document.querySelector("#change-to-do").close();
       break;
 
+    // TO DO
     case "expand-to-do":
       const proj = currentProject.retrieveItem(
         tar.parentNode.getAttribute("data-id")
