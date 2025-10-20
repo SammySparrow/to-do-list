@@ -106,7 +106,6 @@ document.addEventListener("click", (event) => {
       toDoFormDom.reset();
       break;
 
-    // TO DO
     case "new-project":
       let newProjectTitle = prompt("Please enter a project name");
       if (newProjectTitle === null || newProjectTitle === "") {
@@ -119,12 +118,9 @@ document.addEventListener("click", (event) => {
       }
       const newProject = new Project(newProjectTitle);
       globalStorage.newProject(newProject);
-      writeProjectList(globalStorage);
-      fillBody(newProject);
-      currentProject = newProject;
+      updateApp();
       break;
 
-    // TO DO
     case "submit-to-do":
       event.preventDefault();
       const formData = new FormData(toDoFormDom);
@@ -144,56 +140,49 @@ document.addEventListener("click", (event) => {
         formData.get("prio")
       );
 
-      currentProject.newItem(newToDo);
-      fillBody(currentProject);
+      globalStorage.current.newItem(newToDo);
+      updateApp();
       newToDoButton.close();
       toDoFormDom.reset();
       break;
 
-    // TO DO
     case "project-name":
       const p = globalStorage.retrieveProject(
         tar.parentNode.getAttribute("data-id")
       );
-      fillBody(p);
-      currentProject = p;
+      globalStorage.currentProject(p);
+      updateApp();
       break;
 
-    // TO DO
     case "edit-to-do":
-      editFormDom.setAttribute(
-        "data-id",
-        tar.parentNode.getAttribute("data-id")
-      );
+      const id = tar.parentNode.getAttribute("data-id");
+      const item = globalStorage.current.retrieveItem(id);
+      editFormDom.setAttribute("data-id", id);
 
-      for (let index of currentProject.toDo) {
-        if (tar.parentNode.getAttribute("data-id") === index.id) {
-          document
-            .querySelector("#to-do-item-edit")
-            .setAttribute("value", index.title);
-          document
-            .querySelector("#edit-description")
-            .setAttribute("value", index.desc);
-          document.querySelector("#edit-date").setAttribute("value", index.due);
+      document
+        .querySelector("#to-do-item-edit")
+        .setAttribute("value", item.title);
+      document
+        .querySelector("#edit-description")
+        .setAttribute("value", item.desc);
+      document.querySelector("#edit-date").setAttribute("value", item.due);
 
-          if (index.prio === "Low") {
-            document.querySelector("#low").setAttribute("checked", "");
-          } else if (index.prio === "Medium") {
-            document.querySelector("#med").setAttribute("checked", "");
-          } else if (index.prio === "High") {
-            document.querySelector("#high").setAttribute("checked", "");
-          }
-        }
+      if (item.prio === "Low") {
+        document.querySelector("#low").setAttribute("checked", "");
+      } else if (item.prio === "Medium") {
+        document.querySelector("#med").setAttribute("checked", "");
+      } else if (item.prio === "High") {
+        document.querySelector("#high").setAttribute("checked", "");
       }
+
       editFormDom.reset();
       document.querySelector("#change-to-do").showModal();
       break;
 
-    // TO DO
     case "submit-edit":
       event.preventDefault();
       const editForm = new FormData(editFormDom);
-      currentProject
+      globalStorage.current
         .retrieveItem(tar.parentNode.parentNode.getAttribute("data-id"))
         .editItem(
           editForm.get("to-do-item-edit"),
@@ -202,15 +191,14 @@ document.addEventListener("click", (event) => {
           editForm.get("edit-prio")
         );
       document.querySelector("#change-to-do").close();
-      fillBody(currentProject);
+      updateApp();
       break;
 
-    // TO DO
     case "rename-project-icon":
       console.log("click");
       let newProjectName = prompt(
         "Enter a new project name",
-        currentProject.title
+        globalStorage.current.title
       );
       while (
         newProjectName === "" ||
@@ -222,39 +210,32 @@ document.addEventListener("click", (event) => {
         );
       }
 
-      currentProject.renameProject(newProjectName);
-      fillBody(currentProject);
-      writeProjectList(globalStorage);
+      globalStorage.current.renameProject(newProjectName);
+      updateApp();
       break;
 
-    // TO DO
     case "delete-project":
       globalStorage.removeProject(tar.parentNode.getAttribute("data-id"));
       if (globalStorage.projects.length !== 0) {
-        fillBody(globalStorage.projects[0]);
-        currentProject = globalStorage.projects[0];
+        globalStorage.currentProject(globalStorage.projects[0]);
       } else {
         const newTemp = new Project("New Project");
         globalStorage.newProject(newTemp);
-        fillBody(newTemp);
-        currentProject = newTemp;
       }
-      writeProjectList(globalStorage);
+      updateApp();
       break;
 
-    // TO DO
     case "delete-item":
       event.preventDefault();
-      currentProject.removeItem(
+      globalStorage.current.removeItem(
         tar.parentNode.parentNode.getAttribute("data-id")
       );
-      fillBody(currentProject);
+      updateApp();
       document.querySelector("#change-to-do").close();
       break;
 
-    // TO DO
     case "expand-to-do":
-      const proj = currentProject.retrieveItem(
+      const proj = globalStorage.current.retrieveItem(
         tar.parentNode.getAttribute("data-id")
       );
 
