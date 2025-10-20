@@ -4,79 +4,29 @@ import { writeProjectList, fillBody, formValidator } from "./dom";
 
 const globalStorage = new Storage();
 
-// Save globalStorage to localStorage on each update
-// Printing methods are fillBody, which takes current project,
-// and writeProjectList, which uses globalStorage.
-//
-// Update App function
-// Takes project arg and storage arg?
-// If it just goes off globalStorage, Storage.current may not be the desired target.
-//
-// Cases the current project might not be the desired target:
-//
-// 1) New project is made (is fine if new project is made and updated prior to update function fires)
-//
-// 2) current project is being switched
-//
-// So both functions will have to change Storage.current before they call update app function
-//
-// Update app function will:
-// Access globalStorage
-// writeProjectList(globalStorage.projects)
-// fillBody(globalStorage.current)
-// Save globalStorage to localStorage as string
-//
-// Initialisation function
-//
-// Initialises default project and fills body if key isn't found in localStorage
-// If the key is found,
-// Parses the JSON from localStorage, stores in a variable
-// Iterate over the projects list
-// Create new Project object
-// Push to globalStorage with .newProject
-// Now is set as the current project
-// inside the same array index
-// parse the to do array
-// each to do item should hold title, description, due date and priority
-// construct new ToDo with the corresponding arguments
-// access the current project which is the current iteration of projects
-// globalStorage.current.newItem(newToDo)
-//
-// IF key for localStorage does NOT exist:
-//// Default initialisation is called
-//// Construct default project and push to globalStorage
-//// Populate body with current project
-//
-// ELSE:
-//// Initialise variable to hold the parsed information from localStorage
-//// iterate over project list
-//// for i of this.projects:
-////// new Project(i.title)
-////// globalStorage.newProject(i)
-////// for t of i.toDo:
-//////// new ToDo(t.title, t.desc, t.due, t.prio)
-//////// i.newItem(newToDo)
-//
-// Maybe separate logic for iterating and creating new objects from string
-// New method held by Storage class for taking parsed JSON?
-//
-// Update app for printing the body, initialise app for starting up the code
-// Handle logic for switching current project inside:
-// "new-project"
-// "project-name"
-// "delete-project"
-// Separate the logic for initialisation to reduce code within if statements
-//
-// 1) Create updateApp function
-// 2) Create function for default initialisation
-// 3) Rework event listeners relying on old currentProject variable
-// 4) Test that localStorage object is being updated whenever updateApp is called
-// 5) Create function for parsing old data and creating new objects from localStorage
-// 6) Wrap them in IIFE if else statement, check save data exists
-
 function defaultInit() {
   const defaultProject = new Project("New Project");
   globalStorage.newProject(defaultProject);
+  updateApp();
+}
+
+function saveDataInit() {
+  const savedData = JSON.parse(localStorage.getItem("save"));
+
+  for (let p of savedData.projects) {
+    console.log(p);
+    const newProject = new Project(p.title);
+    globalStorage.newProject(newProject);
+
+    if (Array.isArray(p.toDo) && p.toDo.length !== 0) {
+      for (let t of p.toDo) {
+        const newToDo = new ToDo(t.title, t.desc, t.due, t.prio);
+        globalStorage.current.newItem(newToDo);
+      }
+    }
+  }
+
+  globalStorage.currentProject(globalStorage.projects[0]);
   updateApp();
 }
 
@@ -86,9 +36,13 @@ function updateApp() {
   localStorage.setItem("save", JSON.stringify(globalStorage));
 }
 
-defaultInit();
-
-console.log("Current Project:", globalStorage.current);
+(function initialiseApp() {
+  if (!localStorage.getItem("save")) {
+    defaultInit();
+  } else {
+    saveDataInit();
+  }
+})();
 
 document.addEventListener("click", (event) => {
   let tar = event.target;
